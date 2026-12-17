@@ -1227,3 +1227,30 @@ html,body{overflow-x:hidden}
 .faq-item p a{color:var(--gold2);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .faq-item p a:hover{color:#fff}
 .light .faq-item p a{color:#0b5c33}
+
+/* ===================== Service page alternating image/text rows ===================== */
+.media-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.media-row--reverse .media-visual{order:2}
+.media-row--reverse .media-copy{order:1}
+.media-visual{margin:0;position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);background:#0b1721}
+.media-visual img{display:block;width:100%;height:100%;min-height:340px;max-height:560px;object-fit:cover}
+.media-copy{min-width:0}
+.media-copy .section-head{display:block;margin-bottom:20px}
+.media-copy .section-head p{margin-top:10px;max-width:none}
+.media-copy .content{max-width:none}
+.media-copy .services{grid-template-columns:1fr 1fr}
+.media-copy .steps{grid-template-columns:1fr 1fr}
+.media-copy .relgrid{grid-template-columns:1fr 1fr}
+.media-copy .steps .step:nth-child(2n){border-right:0}
+.media-copy .steps .step:nth-child(n+3){border-top:1px solid #cbd1d4}
+.section:not(.light) .media-copy .steps .step:nth-child(n+3){border-top-color:var(--line)}
+@media(max-width:950px){
+  .media-row{grid-template-columns:1fr;gap:26px}
+  .media-row--reverse .media-visual,.media-row--reverse .media-copy{order:unset}
+  .media-visual img{min-height:240px;max-height:440px}
+}
+@media(max-width:600px){
+  .media-copy .services,.media-copy .steps,.media-copy .relgrid{grid-template-columns:1fr}
+  .media-copy .steps .step{border-right:0!important;padding-left:0;padding-right:0}
+  .media-copy .steps .step:nth-child(n+2){border-top:1px solid #cbd1d4}
+}
