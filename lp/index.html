@@ -231,6 +231,132 @@
   .lp-split-copy .lead-form{background:transparent;border:0;box-shadow:none;padding:0;max-width:none;gap:0}
   .lp-section.lp-areas .lp-split-copy p{color:#123326}
   @media(max-width:600px){.diag-grid.lp-diag-grid{grid-template-columns:1fr}}
+
+  /* ===== Service cards with photorealistic images ===== */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+  .svc-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dfe4e7;border-radius:4px;overflow:hidden;box-shadow:0 2px 0 rgba(7,19,28,.02);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+  .svc-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(7,19,28,.14);border-color:#a9d9b8}
+  .svc-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b1721;margin:0}
+  .svc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .svc-card:hover .svc-media img{transform:scale(1.05)}
+  .svc-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,24,.04) 45%,rgba(6,16,24,.42) 100%);pointer-events:none}
+  .svc-num{position:absolute;left:16px;top:16px;z-index:2;width:38px;height:38px;display:grid;place-items:center;background:rgba(6,16,24,.82);border:1px solid rgba(169,240,185,.45);color:var(--gold2);font:800 .7rem "DM Sans",sans-serif;letter-spacing:.12em;backdrop-filter:blur(4px)}
+  .svc-body{display:flex;flex-direction:column;flex:1;padding:24px 24px 26px}
+  .svc-body h3{font-size:1.22rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin:0 0 10px;line-height:1.15}
+  .svc-body p{color:#5d6b76;font-size:.9rem;line-height:1.68;margin:0 0 20px}
+  .svc-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;color:#12683c;font-size:.67rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+  .svc-link span{display:inline-block;transition:transform .3s}
+  .svc-card:hover .svc-link span{transform:translateX(4px)}
+  @media(max-width:950px){.svc-grid{grid-template-columns:1fr 1fr;gap:18px}}
+  @media(max-width:620px){.svc-grid{grid-template-columns:1fr}.svc-body{padding:20px 20px 22px}}
+
+  /* ===== Difference comparison + expert standard ===== */
+  #difference{background:linear-gradient(180deg,#071018 0%,#0a1823 55%,#071018 100%)}
+  .cmp-wrap{margin-top:38px}
+  .cmp-table{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b1721;box-shadow:0 30px 70px rgba(0,0,0,.32)}
+  .cmp-row{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  .cmp-row+.cmp-row{border-top:1px solid var(--line)}
+  .cmp-row--head{background:#0d1d29}
+  .cmp-feature{padding:22px 24px;font-size:.66rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#93a3b0;display:flex;align-items:center}
+  .cmp-us,.cmp-them{padding:22px 26px;font-size:.9rem;line-height:1.62;display:flex;gap:12px;align-items:flex-start}
+  .cmp-us{background:rgba(169,240,185,.055);color:#e4edf2;border-left:1px solid rgba(169,240,185,.16)}
+  .cmp-row--head .cmp-us{background:linear-gradient(135deg,rgba(169,240,185,.16),rgba(169,240,185,.06));color:var(--gold2);font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;align-items:center;border-left:1px solid rgba(169,240,185,.25)}
+  .cmp-them{color:#8d9ca7;border-left:1px solid var(--line)}
+  .cmp-row--head .cmp-them{font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8d9ca7;align-items:center}
+  .cmp-ic{flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:2px}
+  .cmp-ic svg{width:12px;height:12px;display:block;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+  .cmp-ic--yes{background:rgba(99,225,160,.16);color:#63e1a0}
+  .cmp-ic--no{background:rgba(255,113,95,.1);color:#c9847c}
+  .cmp-us b{color:#fff;font-weight:800}
+  .cmp-tag{display:none}
+  .cmp-badge{display:inline-flex;align-items:center;gap:8px}
+  .cmp-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(169,240,185,.55)}
+  .expert-card{margin-top:26px;display:grid;grid-template-columns:1.08fr .92fr;gap:0;border:1px solid rgba(169,240,185,.24);border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#122635 0%,#0a1722 60%,#08131c 100%);box-shadow:0 30px 70px rgba(0,0,0,.28)}
+  .expert-copy{padding:38px 38px 36px;min-width:0}
+  .expert-copy h3{font-size:clamp(1.5rem,2.5vw,2.05rem);letter-spacing:-.035em;color:#fff;margin:10px 0 14px;line-height:1.12}
+  .expert-copy>p{color:#a9b7c2;font-size:.93rem;line-height:1.72;margin:0 0 22px}
+  .expert-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:11px}
+  .expert-list li{display:flex;gap:12px;align-items:flex-start;color:#d3dde4;font-size:.86rem;line-height:1.55}
+  .expert-list .tick{flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(169,240,185,.13);border:1px solid rgba(169,240,185,.32);margin-top:1px}
+  .expert-list .tick svg{width:11px;height:11px;display:block;fill:none;stroke:var(--gold);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+  .expert-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .expert-media{position:relative;margin:0;min-height:100%;background:#0b1721}
+  .expert-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .expert-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1722 0%,rgba(10,23,34,0) 30%),linear-gradient(180deg,rgba(6,16,24,0) 55%,rgba(6,16,24,.55) 100%)}
+  .expert-badge{position:absolute;left:22px;bottom:22px;z-index:2;background:rgba(6,16,24,.86);border:1px solid rgba(169,240,185,.35);padding:11px 14px;backdrop-filter:blur(4px)}
+  .expert-badge b{display:block;color:var(--gold2);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase}
+  .expert-badge span{display:block;color:#a9b7c2;font-size:.7rem;margin-top:2px}
+  @media(max-width:950px){
+    .cmp-row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
+    .cmp-feature{padding:18px}
+    .cmp-us,.cmp-them{padding:18px}
+    .expert-card{grid-template-columns:1fr}
+    .expert-media{min-height:290px;order:-1}
+    .expert-media:after{background:linear-gradient(180deg,rgba(6,16,24,0) 55%,rgba(6,16,24,.5) 100%)}
+    .expert-copy{padding:28px 24px 30px}
+  }
+  @media(max-width:760px){
+    .cmp-row{display:block}
+    .cmp-table .cmp-row--head{display:none}
+    .cmp-feature{padding:18px 20px 6px;color:var(--gold2)}
+    .cmp-us,.cmp-them{padding:8px 20px 14px;border-left:0;gap:0}
+    .cmp-us{background:transparent}
+    .cmp-them{border-top:1px dashed rgba(255,255,255,.09);padding-top:12px}
+    .cmp-ic{display:none}
+    .cmp-tag{display:block;font-size:.58rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;color:var(--gold2)}
+    .cmp-them .cmp-tag{color:#7f909d}
+  }
+
+  /* ===== Reviews grid ===== */
+  #reviews{background:#e9edee}
+  .rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:34px}
+  .rev-head>div:first-child{max-width:760px}
+  .rev-head h2{font-size:clamp(2rem,4vw,3.4rem);color:var(--ink);margin:8px 0 0}
+  .rev-head p{max-width:420px;margin:0;color:#52616c;font-size:.95rem;line-height:1.65}
+  .rev-badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;background:#fff;border:1px solid #d5dde0;border-radius:999px;padding:7px 14px 7px 12px;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#33424d}
+  .rev-badge b{color:#d99a00;letter-spacing:1px;font-size:.78rem}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .rev-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dce3e6;border-radius:6px;padding:24px 24px 22px;box-shadow:0 1px 0 rgba(7,19,28,.02);transition:transform .35s,box-shadow .35s,border-color .35s}
+  .rev-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(7,19,28,.1);border-color:#b9dcc5}
+  .rev-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+  .rev-stars{color:#e8a800;letter-spacing:2px;font-size:.86rem}
+  .rev-src{display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#78868f}
+  .rev-src:before{content:"G";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#f1f5f2;color:#4285f4;font:900 .6rem "DM Sans",sans-serif;letter-spacing:0}
+  .rev-card p{color:#3f4e59;font-size:.9rem;line-height:1.68;margin:0 0 20px}
+  .rev-who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:15px;border-top:1px solid #edf1f2}
+  .rev-who .rev-avatar{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0e2130,#1d3b4d);color:var(--gold2);font:800 .72rem "DM Sans",sans-serif;letter-spacing:.04em;text-transform:none}
+  .rev-card:nth-child(3n+2) .rev-avatar{background:linear-gradient(135deg,#123526,#1d5640)}
+  .rev-card:nth-child(3n) .rev-avatar{background:linear-gradient(135deg,#2a3340,#4a5663)}
+  .rev-who b{display:block;color:#0a151e;font-size:.82rem;font-weight:800;line-height:1.25}
+  .rev-who div span{display:block;color:#76848e;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+  @media(max-width:950px){.rev-grid{grid-template-columns:1fr 1fr}.rev-head{display:block}.rev-head p{margin-top:12px}}
+  @media(max-width:620px){.rev-grid{grid-template-columns:1fr}}
+
+  /* ===== FAQ accordion ===== */
+  #faq{background:linear-gradient(180deg,#071018,#0b1a25)}
+  .faq-top{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;margin-bottom:34px}
+  .faq-top>div{max-width:640px}
+  .faq-top h2{font-size:clamp(2rem,4vw,3.4rem);margin:8px 0 0}
+  .faq-top p{max-width:430px;color:#a9b7c2;font-size:.95rem;line-height:1.7;margin:0}
+  .faq-top p a{color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .faq-acc{background:#0c1b26;border:1px solid var(--line);border-radius:5px;transition:border-color .3s,background .3s;overflow:hidden}
+  .faq-acc[open]{border-color:rgba(169,240,185,.42);background:#0e202c}
+  .faq-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;color:#f2f6f8;font-size:.98rem;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+  .faq-acc summary::-webkit-details-marker{display:none}
+  .faq-acc summary:hover{color:var(--gold2)}
+  .faq-acc summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .faq-ic{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(169,240,185,.35);display:grid;place-items:center;position:relative;transition:background .3s}
+  .faq-ic:before,.faq-ic:after{content:"";position:absolute;background:var(--gold2);border-radius:2px;transition:transform .3s}
+  .faq-ic:before{width:11px;height:1.6px}
+  .faq-ic:after{width:1.6px;height:11px}
+  .faq-acc[open] .faq-ic{background:rgba(169,240,185,.14)}
+  .faq-acc[open] .faq-ic:after{transform:scaleY(0)}
+  .faq-a{padding:0 22px 21px;color:#a9b7c2;font-size:.88rem;line-height:1.72}
+  .faq-a strong{color:#e3edf2;font-weight:800}
+  .faq-a a{color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+  .faq-a p{margin:0}
+  @media(max-width:950px){.faq-top{display:block}.faq-top p{margin-top:12px}.faq-grid{grid-template-columns:1fr}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7JGHL2CP4L"></script>
 <script>
@@ -304,18 +430,60 @@
     </div>
   </section>
 
-  <section class="lp-section light" id="services">
+    <section class="lp-section light" id="services">
     <div class="wrap">
       <div class="ey">What we fix</div>
       <h2>Repairs, springs, openers and new doors.</h2>
       <p class="lead">Residential and commercial garage door service across Langley, Surrey, Vancouver and the Lower Mainland.</p>
-      <div class="lp-services">
-        <article class="lp-service"><h3>Garage door repair</h3><p>Doors that stick, grind, hang crooked, come off track or stop halfway. We find the actual cause instead of guessing.</p></article>
-        <article class="lp-service"><h3>Broken springs</h3><p>Torsion and extension spring replacement, balanced properly so the opener is not lifting weight it was never built for.</p></article>
-        <article class="lp-service"><h3>Opener repair &amp; installation</h3><p>LiftMaster and myQ opener service, including quiet belt-drive motors with smartphone control.</p></article>
-        <article class="lp-service"><h3>New door installation</h3><p>Replace a tired, dented or outdated door with one that suits the house and improves curb appeal.</p></article>
-        <article class="lp-service"><h3>Cables, rollers &amp; hinges</h3><p>Worn hardware makes a door loud, jerky and unsafe. Replacing it now prevents bigger damage later.</p></article>
-        <article class="lp-service"><h3>Sensors, seals &amp; keypads</h3><p>Photo eyes, wall consoles, keypads, brackets, struts and weather stripping that keeps water and pests out.</p></article>
+      <div class="svc-grid">
+        <article class="svc-card">
+          <figure class="svc-media"><span class="svc-num">01</span><img src="/img/garage-door-off-track-roller-bent-track.webp" alt="316 technician repairing an off-track garage door roller and bent track" width="1600" height="900" loading="lazy" decoding="async"></figure>
+          <div class="svc-body">
+            <h3>Garage door repair</h3>
+            <p>Doors that stick, grind, hang crooked, come off track or stop halfway. We find the actual cause instead of guessing.</p>
+            <a class="svc-link" href="#quote">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <figure class="svc-media"><span class="svc-num">02</span><img src="/img/technician-adjusting-spring-hardware.webp" alt="316 technician adjusting torsion spring hardware above a garage door" width="974" height="1086" loading="lazy" decoding="async" style="object-position:center 30%"></figure>
+          <div class="svc-body">
+            <h3>Broken springs</h3>
+            <p>Torsion and extension spring replacement, balanced properly so the opener is not lifting weight it was never built for.</p>
+            <a class="svc-link" href="#quote">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <figure class="svc-media"><span class="svc-num">03</span><img src="/img/garage-door-opener-closeup.webp" alt="Close-up of a LiftMaster belt-drive garage door opener installed in a garage" width="978" height="1134" loading="lazy" decoding="async" style="object-position:center 34%"></figure>
+          <div class="svc-body">
+            <h3>Opener repair &amp; installation</h3>
+            <p>LiftMaster and myQ opener service, including quiet belt-drive motors with smartphone control.</p>
+            <a class="svc-link" href="#quote">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <figure class="svc-media"><span class="svc-num">04</span><img src="/img/insulated-garage-door-panels-bc-home.jpg" alt="Newly installed insulated sectional garage door on a British Columbia home" width="1600" height="900" loading="lazy" decoding="async"></figure>
+          <div class="svc-body">
+            <h3>New door installation</h3>
+            <p>Replace a tired, dented or outdated door with one that suits the house and improves curb appeal.</p>
+            <a class="svc-link" href="#quote">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <figure class="svc-media"><span class="svc-num">05</span><img src="/img/garage-door-off-track-track-adjustment.jpg" alt="316 technician adjusting a garage door track, roller and hinge hardware" width="1200" height="675" loading="lazy" decoding="async" style="object-position:center 30%"></figure>
+          <div class="svc-body">
+            <h3>Cables, rollers &amp; hinges</h3>
+            <p>Worn hardware makes a door loud, jerky and unsafe. Replacing it now prevents bigger damage later.</p>
+            <a class="svc-link" href="#quote">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <figure class="svc-media"><span class="svc-num">06</span><img src="/img/garage-door-wont-close-safety-sensor-check.jpg" alt="316 technician checking a garage door safety sensor and bottom seal" width="1600" height="900" loading="lazy" decoding="async"></figure>
+          <div class="svc-body">
+            <h3>Sensors, seals &amp; keypads</h3>
+            <p>Photo eyes, wall consoles, keypads, brackets, struts and weather stripping that keeps water and pests out.</p>
+            <a class="svc-link" href="#quote">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -388,67 +556,196 @@
       </div>
     </section>
 
-  <section class="lp-section" id="difference" aria-labelledby="difference-heading">
-      <div class="wrap lp-split lp-split--reverse">
-        <figure class="lp-media"><img src="/img/technician-adjusting-door-track.webp" alt="316 technician adjusting a garage door track and rollers" width="964" height="1064" loading="lazy" decoding="async"></figure>
-        <div class="lp-split-copy">
-          <div class="section-head reveal"><div><div class="ey">The difference</div><h2 id="difference-heading">Why Langley homeowners pick 316<br>over the other guys.</h2></div><p class="darkp">A garage door is the heaviest moving thing on your house. Who works on it matters.</p></div>
-          <div class="lp-cmp"><div class="cmp-row cmp-head"><div></div><div class="us">316 Garage Door Services</div><div>Typical garage door outfit</div></div>
-  <div class="cmp-row"><div class="lbl">Who shows up</div><div class="us"><b>Ivan, the owner.</b> The person who answers the phone is the person who works on your door.</div><div class="them">A rotating crew or a subcontractor you have never spoken to.</div></div>
-  <div class="cmp-row"><div class="lbl">How it gets diagnosed</div><div class="us"><b>The whole system.</b> Door, opener, springs, cables and hardware checked together.</div><div class="them">The one obvious part gets swapped, and the real cause shows up again later.</div></div>
-  <div class="cmp-row"><div class="lbl">What you pay</div><div class="us"><b>Told before the work starts.</b> Onsite consultation, and you approve the price first.</div><div class="them">A number after the fact, or a quote that grows once the van is in the driveway.</div></div>
-  <div class="cmp-row"><div class="lbl">Parts</div><div class="us"><b>Matched to your door.</b> Correct springs, rollers and hardware for the weight and size.</div><div class="them">Whatever is on the truck that fits well enough.</div></div>
-  <div class="cmp-row"><div class="lbl">When it is urgent</div><div class="us"><b>Same-day and weekends</b> when the schedule allows, plus <b>24/7 commercial</b> service. Residential hours run 9 AM&ndash;6 PM.</div><div class="them">Next available window, Monday to Friday.</div></div>
-  <div class="cmp-row"><div class="lbl">Openers</div><div class="us"><b>LiftMaster and myQ openers,</b> including quiet belt-drive and smartphone control.</div><div class="them">Whatever brand carries the best margin.</div></div></div>
-          <div class="expert reveal">
-  <div class="expert-head"><div class="ey">The expert standard</div><h3>Every 316 visit is a full system check, not a parts swap.</h3><p>A garage door is a system, and the part that broke is rarely the only thing wearing out. That is why we inspect the whole door before we quote, and tell you honestly what needs doing now and what can wait. It is the difference between fixing a door and babysitting it.</p></div>
-  <ul class="checks"><li>Torsion and extension springs measured, matched to the door weight and rebalanced</li><li>Cables, drums and bearings inspected so the next failure does not surprise you</li><li>Track, hinges and rollers aligned and lubricated, not just the noisy one</li><li>Opener force, travel limits and the safety reverse tested on every visit</li><li>Safety sensors and the bottom seal checked for gaps, rodents and water</li><li>Straight advice on repair versus replace, based on your door, not our margin</li></ul>
-  </div>
-          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="tel:+16043889868">Call 604-388-9868</a><a class="btn outline" href="#quote">Get a free quote</a></div>
+    <section class="lp-section" id="difference" aria-labelledby="difference-heading">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:0">
+        <div><div class="ey">The difference</div><h2 id="difference-heading">Why Langley homeowners pick 316<br>over the other guys.</h2></div>
+        <p class="darkp">A garage door is the heaviest moving thing on your house. Who works on it matters.</p>
+      </div>
+      <div class="cmp-wrap reveal">
+        <div class="cmp-table" role="table" aria-label="316 Garage Door Services compared with a typical garage door outfit">
+          <div class="cmp-row cmp-row--head" role="row">
+            <div class="cmp-feature" role="columnheader">Compare the difference</div>
+            <div class="cmp-us" role="columnheader"><span class="cmp-badge">316 Garage Door Services</span></div>
+            <div class="cmp-them" role="columnheader">Typical garage door outfit</div>
+          </div>
+        <div class="cmp-row" role="row">
+          <div class="cmp-feature" role="rowheader">Who shows up</div>
+          <div class="cmp-us" role="cell"><span class="cmp-ic cmp-ic--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="cmp-tag">316 Garage Door Services</span><b>Ivan, the owner.</b> The person who answers the phone is the person who works on your door.</div></div>
+          <div class="cmp-them" role="cell"><span class="cmp-ic cmp-ic--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span class="cmp-tag">Typical garage door outfit</span>A rotating crew or a subcontractor you have never spoken to.</div></div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="cmp-feature" role="rowheader">How it gets diagnosed</div>
+          <div class="cmp-us" role="cell"><span class="cmp-ic cmp-ic--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="cmp-tag">316 Garage Door Services</span><b>The whole system.</b> Door, opener, springs, cables and hardware checked together.</div></div>
+          <div class="cmp-them" role="cell"><span class="cmp-ic cmp-ic--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span class="cmp-tag">Typical garage door outfit</span>The one obvious part gets swapped, and the real cause shows up again later.</div></div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="cmp-feature" role="rowheader">What you pay</div>
+          <div class="cmp-us" role="cell"><span class="cmp-ic cmp-ic--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="cmp-tag">316 Garage Door Services</span><b>Told before the work starts.</b> Onsite consultation, and you approve the price first.</div></div>
+          <div class="cmp-them" role="cell"><span class="cmp-ic cmp-ic--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span class="cmp-tag">Typical garage door outfit</span>A number after the fact, or a quote that grows once the van is in the driveway.</div></div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="cmp-feature" role="rowheader">Parts</div>
+          <div class="cmp-us" role="cell"><span class="cmp-ic cmp-ic--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="cmp-tag">316 Garage Door Services</span><b>Matched to your door.</b> Correct springs, rollers and hardware for the weight and size.</div></div>
+          <div class="cmp-them" role="cell"><span class="cmp-ic cmp-ic--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span class="cmp-tag">Typical garage door outfit</span>Whatever is on the truck that fits well enough.</div></div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="cmp-feature" role="rowheader">When it is urgent</div>
+          <div class="cmp-us" role="cell"><span class="cmp-ic cmp-ic--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="cmp-tag">316 Garage Door Services</span><b>Same-day and weekends</b> when the schedule allows, plus <b>24/7 commercial</b> service. Residential hours run 9 AM&ndash;6 PM.</div></div>
+          <div class="cmp-them" role="cell"><span class="cmp-ic cmp-ic--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span class="cmp-tag">Typical garage door outfit</span>Next available window, Monday to Friday.</div></div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="cmp-feature" role="rowheader">Openers</div>
+          <div class="cmp-us" role="cell"><span class="cmp-ic cmp-ic--yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="cmp-tag">316 Garage Door Services</span><b>LiftMaster and myQ openers,</b> including quiet belt-drive and smartphone control.</div></div>
+          <div class="cmp-them" role="cell"><span class="cmp-ic cmp-ic--no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span class="cmp-tag">Typical garage door outfit</span>Whatever brand carries the best margin.</div></div>
+        </div>
         </div>
       </div>
-    </section>
+      <div class="expert-card reveal">
+        <div class="expert-copy">
+          <div class="ey">The expert standard</div>
+          <h3>Every 316 visit is a full system check, not a parts swap.</h3>
+          <p>A garage door is a system, and the part that broke is rarely the only thing wearing out. That is why we inspect the whole door before we quote, and tell you honestly what needs doing now and what can wait. It is the difference between fixing a door and babysitting it.</p>
+          <ul class="expert-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Torsion and extension springs measured, matched to the door weight and rebalanced</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Cables, drums and bearings inspected so the next failure does not surprise you</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Track, hinges and rollers aligned and lubricated, not just the noisy one</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Opener force, travel limits and the safety reverse tested on every visit</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Safety sensors and the bottom seal checked for gaps, rodents and water</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Straight advice on repair versus replace, based on your door, not our margin</span></li>
+          </ul>
+          <div class="expert-actions">
+            <a class="btn gold" href="tel:+16043889868">Call 604-388-9868</a>
+            <a class="btn outline" href="#quote">Get a free quote</a>
+          </div>
+        </div>
+        <figure class="expert-media">
+          <img src="/img/garage-door-maintenance-checklist-inspection.jpg" alt="316 technician running a garage door maintenance inspection checklist in Langley" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption class="expert-badge"><b>Full system check</b><span>Every 316 visit</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  <section class="lp-section light" id="reviews" aria-labelledby="reviews-heading" style="background:#e7eaeb">
-      <div class="wrap lp-split">
-        <figure class="lp-media"><img src="/img/technician-repairing-garage-door.webp" alt="316 technician repairing a garage door for a Lower Mainland homeowner" width="978" height="1112" loading="lazy" decoding="async"></figure>
-        <div class="lp-split-copy">
+    <section class="lp-section light" id="reviews" aria-labelledby="reviews-heading">
+    <div class="wrap">
+      <div class="rev-head reveal">
+        <div>
           <div class="ey">Real Customer Feedback</div>
-          <h2 id="reviews-heading">Real homeowners. Real garage door results.</h2>
+          <h2 id="reviews-heading">Real homeowners.<br>Real garage door results.</h2>
+        </div>
+        <div>
+          <div class="rev-badge"><b aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</b> 5-star reviews on Google</div>
           <p>See what homeowners across the Lower Mainland say about the service, communication and workmanship.</p>
-          <div class="lp-reviews"><article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Fixed our broken spring fast and caught a second problem with the arm operator bracket before it cost us more. Efficient and professional.</p><div class="lp-review-who"><b>Paula Walton</b><span>Spring repair</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Our spring broke on a Sunday afternoon. Ivan came immediately and replaced both springs within the hour. Wouldn&rsquo;t hesitate to use him again.</p><div class="lp-review-who"><b>Tom Robertson</b><span>Emergency call</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>He installed one opener for us last year and another this month. Professional, kept his promises, real attention to detail.</p><div class="lp-review-who"><b>Ellen Feng</b><span>Opener install</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Replaced my old opener with a quieter unit that links to my phone, so I know if the door is open even from overseas. Fair price.</p><div class="lp-review-who"><b>Derek M Hansen</b><span>Opener upgrade</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>On a Saturday he said he&rsquo;d be there in a couple of hours. Excellent communication, arrived on time, and the door was as good as new.</p><div class="lp-review-who"><b>Glen Roger</b><span>Weekend repair</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Easy to talk to and booked us the same day. He also showed us how to maintain the garage. Fair price, definitely recommend.</p><div class="lp-review-who"><b>Jeff Gica</b><span>Service call</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>A gap on one side was letting rodents in. Within hours the seal was done and the door adjusted. Peace of mind again.</p><div class="lp-review-who"><b>Zaheen Rhemtulla</b><span>Weather seal</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Ivan knows his stuff and goes the extra mile. He has gone above and beyond what I expected every single time.</p><div class="lp-review-who"><b>Kurt M</b><span>Repeat customer</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Professional and extremely knowledgeable about all things garages. Quick, concise work. Highly recommend.</p><div class="lp-review-who"><b>Brenda Randhawa</b><span>Service call</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>He was there the same day and got it all fixed up quickly. Professional, quality work.</p><div class="lp-review-who"><b>Amee Penner</b><span>Same-day repair</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Prompt service and very professional. Would definitely call back next time.</p><div class="lp-review-who"><b>Riley Reglin</b><span>Repair</span></div></article>
-  <article class="lp-review"><div class="lp-review-top"><span class="lp-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="lp-src">Google</span></div><p>Called him in the morning and he came as soon as possible. Very good job, and fast. Happy with the service.</p><div class="lp-review-who"><b>Sam AVS</b><span>Same-day repair</span></div></article></div>
         </div>
       </div>
-    </section>
+      <div class="rev-grid">
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Fixed our broken spring fast and caught a second problem with the arm operator bracket before it cost us more. Efficient and professional.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">PW</span><div><b>Paula Walton</b><span>Spring repair</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Our spring broke on a Sunday afternoon. Ivan came immediately and replaced both springs within the hour. Wouldn&rsquo;t hesitate to use him again.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">TR</span><div><b>Tom Robertson</b><span>Emergency call</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>He installed one opener for us last year and another this month. Professional, kept his promises, real attention to detail.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">EF</span><div><b>Ellen Feng</b><span>Opener install</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Replaced my old opener with a quieter unit that links to my phone, so I know if the door is open even from overseas. Fair price.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">DH</span><div><b>Derek M Hansen</b><span>Opener upgrade</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>On a Saturday he said he&rsquo;d be there in a couple of hours. Excellent communication, arrived on time, and the door was as good as new.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">GR</span><div><b>Glen Roger</b><span>Weekend repair</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Easy to talk to and booked us the same day. He also showed us how to maintain the garage. Fair price, definitely recommend.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">JG</span><div><b>Jeff Gica</b><span>Service call</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>A gap on one side was letting rodents in. Within hours the seal was done and the door adjusted. Peace of mind again.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">ZR</span><div><b>Zaheen Rhemtulla</b><span>Weather seal</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Ivan knows his stuff and goes the extra mile. He has gone above and beyond what I expected every single time.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">KM</span><div><b>Kurt M</b><span>Repeat customer</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Professional and extremely knowledgeable about all things garages. Quick, concise work. Highly recommend.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">BR</span><div><b>Brenda Randhawa</b><span>Service call</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>He was there the same day and got it all fixed up quickly. Professional, quality work.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">AP</span><div><b>Amee Penner</b><span>Same-day repair</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Prompt service and very professional. Would definitely call back next time.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">RR</span><div><b>Riley Reglin</b><span>Repair</span></div></div>
+          </article>
+          <article class="rev-card">
+            <div class="rev-top"><span class="rev-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rev-src">Google</span></div>
+            <p>Called him in the morning and he came as soon as possible. Very good job, and fast. Happy with the service.</p>
+            <div class="rev-who"><span class="rev-avatar" aria-hidden="true">SA</span><div><b>Sam AVS</b><span>Same-day repair</span></div></div>
+          </article>
+      </div>
+    </div>
+  </section>
 
-  <section class="lp-section" id="faq" aria-labelledby="faq-heading">
-      <div class="wrap lp-split lp-split--reverse">
-        <figure class="lp-media"><img src="/img/garage-door-maintenance-checklist-inspection.webp" alt="Garage door maintenance inspection checklist in progress" width="1600" height="900" loading="lazy" decoding="async"></figure>
-        <div class="lp-split-copy">
-          <div class="section-head reveal"><div><div class="ey">Garage Door Repair Questions</div><h2 id="faq-heading">Garage door repair FAQs.</h2></div>
-  <p class="darkp">Straight answers about cost, timing and coverage in the Lower Mainland. Still unsure? Call <a href="tel:+16043889868">604-388-9868</a>.</p></div>
-          <div class="lp-faq-list"><div class="lp-faq-item"><h3>How much does garage door repair cost in Langley BC?</h3><p>Repair pricing depends on door size, parts and how long the fault has been left. Most garage door repairs run about <strong>$25 to $50</strong> for the work itself, depending on the project, with parts extra. Torsion or extension spring replacement and opener installation cost more because they use higher-rated parts and more labour. Call 604-388-9868 and describe the symptom &mdash; you get an onsite consultation and a price before work starts.</p></div>
-  <div class="lp-faq-item"><h3>How fast can you get to my garage door?</h3><p>We offer same-day and weekend appointments in Langley and across the Lower Mainland when the schedule allows. Residential service hours are <strong>9 AM to 6 PM</strong>, and <strong>commercial service is available 24/7</strong>. Most Langley jobs are booked within a few hours of your call.</p></div>
-  <div class="lp-faq-item"><h3>Do you replace broken torsion and extension springs?</h3><p>Yes. We replace both torsion and extension springs and balance the door so the opener is not lifting weight it was never designed for. Spring work carries a <strong>one-year warranty</strong>, and replacing springs without balancing the door is a common cause of premature opener failure.</p></div>
-  <div class="lp-faq-item"><h3>Do you install LiftMaster and myQ openers?</h3><p>Yes. We install and repair LiftMaster openers, including quiet belt-drive motors that link to the myQ app so you can open, close and check your garage door status from your phone.</p></div>
-  <div class="lp-faq-item"><h3>Why does my garage door reverse when closing?</h3><p>Usually photo eyes out of alignment, a dirty or blocked safety sensor lens, an obstruction in the door path, or opener force settings that have drifted out of specification. We realign and clean the sensors and reset the opener limits and force settings.</p></div>
-  <div class="lp-faq-item"><h3>Do you install brand new garage doors?</h3><p>Yes. We install new residential garage doors for renovations, new builds and replacements, matched to your opening and the style of your house, with hardware and finish options to suit your budget.</p></div>
-  <div class="lp-faq-item"><h3>Which areas of the Lower Mainland do you serve?</h3><p>We are based in Langley and serve Langley, Surrey, White Rock, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge, Vancouver, North Vancouver, West Vancouver, Richmond, Abbotsford, Chilliwack, Delta and surrounding communities. See our <a href="#areas">service areas</a>, or call to confirm availability in your area.</p></div>
-  <div class="lp-faq-item"><h3>What happens on the first visit?</h3><p>We look at the door, explain what we find, there are no travel fees, and you approve the price before any work begins &mdash; no surprise call-out fees and no obligation to proceed.</p></div></div>
-        </div>
+    <section class="lp-section" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="faq-top reveal">
+        <div><div class="ey">Garage Door Repair Questions</div><h2 id="faq-heading">Garage door repair FAQs.</h2></div>
+        <p>Straight answers about cost, timing and coverage in the Lower Mainland. Still unsure? Call <a href="tel:+16043889868">604-388-9868</a>.</p>
       </div>
-    </section>
+      <div class="faq-grid">
+        <details class="faq-acc">
+          <summary><span>How much does garage door repair cost in Langley BC?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Repair pricing depends on door size, parts and how long the fault has been left. Most garage door repairs run about <strong>$25 to $50</strong> for the work itself, depending on the project, with parts extra. Torsion or extension spring replacement and opener installation cost more because they use higher-rated parts and more labour. Call 604-388-9868 and describe the symptom &mdash; you get an onsite consultation and a price before work starts.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>How fast can you get to my garage door?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>We offer same-day and weekend appointments in Langley and across the Lower Mainland when the schedule allows. Residential service hours are <strong>9 AM to 6 PM</strong>, and <strong>commercial service is available 24/7</strong>. Most Langley jobs are booked within a few hours of your call.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>Do you replace broken torsion and extension springs?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Yes. We replace both torsion and extension springs and balance the door so the opener is not lifting weight it was never designed for. Spring work carries a <strong>one-year warranty</strong>, and replacing springs without balancing the door is a common cause of premature opener failure.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>Do you install LiftMaster and myQ openers?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Yes. We install and repair LiftMaster openers, including quiet belt-drive motors that link to the myQ app so you can open, close and check your garage door status from your phone.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>Why does my garage door reverse when closing?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Usually photo eyes out of alignment, a dirty or blocked safety sensor lens, an obstruction in the door path, or opener force settings that have drifted out of specification. We realign and clean the sensors and reset the opener limits and force settings.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>Do you install brand new garage doors?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Yes. We install new residential garage doors for renovations, new builds and replacements, matched to your opening and the style of your house, with hardware and finish options to suit your budget.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>Which areas of the Lower Mainland do you serve?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>We are based in Langley and serve Langley, Surrey, White Rock, Burnaby, Coquitlam, Port Coquitlam, Port Moody, Maple Ridge, Vancouver, North Vancouver, West Vancouver, Richmond, Abbotsford, Chilliwack, Delta and surrounding communities. See our <a href="#areas">service areas</a>, or call to confirm availability in your area.</p></div>
+        </details>
+        <details class="faq-acc">
+          <summary><span>What happens on the first visit?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>We look at the door, explain what we find, there are no travel fees, and you approve the price before any work begins &mdash; no surprise call-out fees and no obligation to proceed.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <section class="lp-section lp-areas" id="areas" aria-labelledby="areas-heading">
     <div class="wrap">
