@@ -289,6 +289,9 @@
 /* --- Footer nav spans (non-links) --- */
 .footnav span{color:#a9b7c2;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;font-weight:800}
 
+/* --- Map: local image only, no external map requests --- */
+.lp-page .lp-map-image{display:block;width:100%;height:100%;object-fit:cover}
+.lp-page .lp-map-caption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,rgba(3,8,13,.92),transparent);color:#dce7ee;font-size:.85rem;font-weight:700}
 /* --- Map: clicks do nothing (no redirect, no Google Maps) --- */
 .lp-map-dead{pointer-events:none!important}
 .lp-map-lock{cursor:default}
@@ -346,14 +349,7 @@
 <main id="main" role="main">
 <section class="hero lp-hero">
 <div class="hero-bg" aria-hidden="true">
-<div class="hero-scene" id="houseWrap">
-<div class="house photoscene" id="house">
-<img class="scene-bay" src="/img/hero-bay-empty.webp" alt="" width="1576" height="750" fetchpriority="high" decoding="async">
-<div class="door-clip"><img class="door-leaf-img" src="/img/hero-door-leaf.webp" alt="" width="1414" height="747" decoding="async"></div>
-<div class="bay-shadow"></div>
-<div class="drive-spill"></div>
-</div>
-</div>
+<div class="photoscene"><img class="scene-bay" src="/img/garage-door-opener-installed.webp" alt="" width="940" height="1015" fetchpriority="high" decoding="async"></div>
 <span class="hero-bg-scrim"></span>
 </div>
 
@@ -374,10 +370,6 @@
 <span class="go-amount">$25&ndash;$50 <em>off</em></span>
 <span class="go-sub">any garage door repair</span>
 <span class="go-fine">Repair pricing varies by project &middot; Mention this offer when you book &middot; One per household &middot; Repairs only, valid 30 days</span>
-</div>
-<div class="console door-console">
-<div class="readout"><i class="lamp" aria-hidden="true"></i><div><div class="rlabel">Door status</div><div class="rvalue" id="doorStatus" aria-live="polite">Closed &amp; secure</div></div></div>
-<div class="console-btns"><button class="dbtn" id="openDoor" type="button" aria-pressed="false">Open door</button><button class="dbtn" id="closeDoor" type="button" aria-pressed="true">Close door</button></div>
 </div>
 </div>
 </div>
@@ -724,7 +716,7 @@ GARAGE DOOR REPAIR <i>◆</i> BROKEN SPRINGS <i>◆</i> OPENERS <i>◆</i> INSTA
 <ul class="mapslist"><li><b>Phone</b><a href="tel:+16043889868">604-388-9868</a></li><li><b>Email</b><a href="mailto:316garagedoorservices@gmail.com">316garagedoorservices@gmail.com</a></li><li><b>Hours</b><span>Residential 9AM&ndash;6PM &middot; Commercial 24/7</span></li><li><b>Coverage</b><span>Langley &middot; Metro Vancouver &middot; Fraser Valley</span></li></ul>
 <button class="btn gold" type="button" data-open-quote>Book a visit</button>
 </div>
-<div class="mapembed reveal lp-map-lock"><iframe tabindex="-1" class="lp-map-dead" title="316 Garage Door Services on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d666238.0555752373!2d-122.89366965!3d49.28601475!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x826ca72e0e4c0d1f%3A0x1ab96b34159502ff!2s316%20Garage%20Door%20Services!5e0!3m2!1sen!2sin!4v1791849779257!5m2!1sen!2sin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="lp-map-shield" aria-hidden="true"></span></div>
+<div class="mapembed reveal lp-map-lock"><img class="lp-map-image" src="/img/insulated-garage-door-panels-bc-home.webp" alt="Garage door installed on a Langley, BC home" width="1600" height="900" loading="lazy" decoding="async"><span class="lp-map-caption">Based in Langley, BC &middot; serving Metro Vancouver &amp; the Fraser Valley</span></div>
 </div></section>
 </main>
 
@@ -915,8 +907,10 @@ GARAGE DOOR REPAIR <i>◆</i> BROKEN SPRINGS <i>◆</i> OPENERS <i>◆</i> INSTA
     });
   }, true);
 
-  /* ---- popup form opens whenever the page is opened ---- */
-  openModal(null);
+  /* ---- popup form opens 5 seconds after the page loads ---- */
+  window.setTimeout(function () {
+    if (!modal.classList.contains('is-open')) openModal(null);
+  }, 5000);
 })();
 </script>
 <script src="/assets/site.js?v=8" defer></script>
