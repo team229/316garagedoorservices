@@ -769,6 +769,17 @@ GARAGE DOOR REPAIR <i>◆</i> BROKEN SPRINGS <i>◆</i> OPENERS <i>◆</i> INSTA
     if (lastTrigger && typeof lastTrigger.focus === 'function') { try { lastTrigger.focus({ preventScroll: true }); } catch (e) {} }
   }
 
+  /* ---- header & footer links never scroll or navigate ---- */
+  var noScrollLinks = document.querySelectorAll('header a[href], footer a[href]');
+  Array.prototype.forEach.call(noScrollLinks, function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      /* keep phone and email links working; neutralise everything else */
+      if (/^(tel:|mailto:)/i.test(href)) return;
+      e.preventDefault();
+    }, true);
+  });
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
@@ -904,10 +915,14 @@ GARAGE DOOR REPAIR <i>◆</i> BROKEN SPRINGS <i>◆</i> OPENERS <i>◆</i> INSTA
     });
   }, true);
 
-  /* ---- popup form opens 5 seconds after the page loads ---- */
-  window.setTimeout(function () {
-    if (!modal.classList.contains('is-open')) openModal(null);
-  }, 5000);
+  /* ---- popup form opens 6 seconds after the page fully loads ---- */
+  function schedulePopup() {
+    window.setTimeout(function () {
+      if (!modal.classList.contains('is-open')) openModal(null);
+    }, 6000);
+  }
+  if (document.readyState === 'complete') schedulePopup();
+  else window.addEventListener('load', schedulePopup, { once: true });
 })();
 </script>
 <script src="/assets/site.js?v=8" defer></script>
