@@ -289,13 +289,10 @@
 /* --- Footer nav spans (non-links) --- */
 .footnav span{color:#a9b7c2;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;font-weight:800}
 
-/* --- Map: local image only, no external map requests --- */
-.lp-page .lp-map-image{display:block;width:100%;height:100%;object-fit:cover}
-.lp-page .lp-map-caption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(0deg,rgba(3,8,13,.92),transparent);color:#dce7ee;font-size:.85rem;font-weight:700}
-/* --- Map: clicks do nothing (no redirect, no Google Maps) --- */
-.lp-map-dead{pointer-events:none!important}
+/* --- Map: interactive iframe restored, but fully shielded from clicks --- */
+.lp-map-dead{pointer-events:none!important;-webkit-user-select:none;user-select:none}
 .lp-map-lock{cursor:default}
-.lp-map-shield{position:absolute;inset:0;z-index:4;background:transparent;cursor:default}
+.lp-map-shield{position:absolute;inset:0;z-index:4;background:transparent;cursor:default;touch-action:none}
 
 /* --- Popup lead form modal --- */
 .lp-page.lp-modal-open{overflow:hidden}
@@ -716,7 +713,7 @@ GARAGE DOOR REPAIR <i>◆</i> BROKEN SPRINGS <i>◆</i> OPENERS <i>◆</i> INSTA
 <ul class="mapslist"><li><b>Phone</b><a href="tel:+16043889868">604-388-9868</a></li><li><b>Email</b><a href="mailto:316garagedoorservices@gmail.com">316garagedoorservices@gmail.com</a></li><li><b>Hours</b><span>Residential 9AM&ndash;6PM &middot; Commercial 24/7</span></li><li><b>Coverage</b><span>Langley &middot; Metro Vancouver &middot; Fraser Valley</span></li></ul>
 <button class="btn gold" type="button" data-open-quote>Book a visit</button>
 </div>
-<div class="mapembed reveal lp-map-lock"><img class="lp-map-image" src="/img/garage-door-opener-install-og.jpg" alt="316 technician installing a garage door opener in a Lower Mainland home" width="1600" height="900" loading="lazy" decoding="async"><span class="lp-map-caption">Based in Langley, BC &middot; serving Metro Vancouver &amp; the Fraser Valley</span></div>
+<div class="mapembed reveal lp-map-lock"><iframe tabindex="-1" class="lp-map-dead" title="316 Garage Door Services on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d666238.0555752373!2d-122.89366965!3d49.28601475!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x826ca72e0e4c0d1f%3A0x1ab96b34159502ff!2s316%20Garage%20Door%20Services!5e0!3m2!1sen!2sin!4v1791849779257!5m2!1sen!2sin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" aria-hidden="true"></iframe><span class="lp-map-shield" aria-hidden="true"></span></div>
 </div></section>
 </main>
 
